@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pummy Rajput — Systems Engineer &amp; Builder</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: rgba(18, 24, 38, 0.72);
+      --border: rgba(99, 179, 237, 0.18);
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    #particles {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+    .container {
+      position: relative; z-index: 1;
+      max-width: 1120px; margin: 0 auto; padding: 0 24px;
+    }
+    header {
+      min-height: 92vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 0 40px;
+    }
+    .badge {
+      display: inline-block; width: fit-content;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent); font-size: 0.85rem; letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 800; line-height: 1.08;
+      background: linear-gradient(120deg, #fff 20%, var(--accent) 60%, var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .typing {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--muted); min-height: 2.2rem; margin-bottom: 28px;
+    }
+    .cursor {
+      display: inline-block; width: 2px; height: 1.2em;
+      background: var(--accent); vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      padding: 13px 26px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #060910; box-shadow: 0 8px 28px rgba(56, 189, 248, 0.28);
+    }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn:hover { transform: translateY(-3px); }
+    section { padding: 72px 0; }
+    h2 {
+      font-size: 1.9rem; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    h2::before {
+      content: ""; width: 28px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+    .sub { color: var(--muted); margin-bottom: 32px; }
+    .grid {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(14px); border-radius: 16px;
+      padding: 24px; display: flex; flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      opacity: 0; transform: translateY(20px);
+    }
+    .card.show {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.5s ease, border-color 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+    .meta {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--accent); margin-bottom: 16px;
+    }
+    .pill {
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border);
+    }
+    .card-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .card-links a {
+      font-size: 0.86rem; text-decoration: none; font-weight: 600;
+      padding: 7px 14px; border-radius: 8px;
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .card-links a.rel {
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .skills-grid {
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .skill-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .skill-box h3 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .skill-box p { color: var(--muted); font-size: 0.92rem; }
+    footer {
+      text-align: center; padding: 48px 0 36px;
+      color: var(--muted); font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="badge">&#9679; Open Source &middot; Cloud CI/CD &middot; Agra, India</div>
+      <h1>Pummy Rajput</h1>
+      <div class="typing"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore Live Projects</a>
+        <a href="https://github.com/brahmanand82727-debug" target="_blank" class="btn btn-outline">GitHub Profile</a>
+      </div>
+    </header>
+
+    <section id="about">
+      <h2>Engineering Focus</h2>
+      <p class="sub">Privacy-first apps, reproducible release pipelines, and practical automation systems.</p>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Offline-First Android</h3>
+          <p>Kotlin, Room DB, Jetpack architecture, SHA-256 verified in-app updates, and signed cloud releases.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Cloud CI/CD &amp; Automation</h3>
+          <p>GitHub Actions signing pipelines, draft-first release gates, and automated artifact distribution.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Linux &amp; Tooling</h3>
+          <p>Kali/Linux workflows, ADB device management, scripted TUIs, and clean Git version hygiene.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Live Projects &amp; Releases</h2>
+      <p class="sub" id="status-text">Syncing directly from GitHub...</p>
+      <div class="grid" id="repo-grid"></div>
+    </section>
+
+    <footer>
+      Auto-synced via GitHub API &middot; &copy; <span id="yr"></span> Pummy Rajput
+    </footer>
+  </div>
+
+  <script>
+    const GH_USER = "brahmanand82727-debug";
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // Typing animation
+    const roles = [
+      "Offline-First Android Systems Engineer",
+      "Cloud CI/CD & Release Automation Builder",
+      "Linux Tooling & Agri-Tech Practitioner"
+    ];
+    let ri = 0, ci = 0, del = false;
+    const typedEl = document.getElementById("typed");
+    function typeLoop() {
+      const word = roles[ri];
+      typedEl.textContent = del ? word.slice(0, ci--) : word.slice(0, ci++);
+      if (!del && ci === word.length + 1) { del = true; setTimeout(typeLoop, 1500); return; }
+      if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; }
+      setTimeout(typeLoop, del ? 35 : 65);
+    }
+    typeLoop();
+
+    // Particle background
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, pts = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      pts = Array.from({ length: Math.min(60, Math.floor(w / 22)) }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    (function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.fillStyle = "rgba(56,189,248,0.55)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 130) {
+            ctx.strokeStyle = "rgba(99,179,237," + (0.14 * (1 - d / 130)) + ")";
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    // Auto-fetch public repos + latest release
+    async function loadRepos() {
+      const grid = document.getElementById("repo-grid");
+      const status = document.getElementById("status-text");
+      try {
+        const res = await fetch("https://api.github.com/users/" + GH_USER + "/repos?type=public&sort=updated&per_page=30");
+        const data = await res.json();
+        const repos = data.filter(r => !r.fork && r.name !== GH_USER && r.name !== GH_USER + ".github.io");
+        status.textContent = repos.length + " public projects synced automatically from GitHub.";
+        for (const r of repos) {
+          let relHtml = "";
+          try {
+            const rr = await fetch("https://api.github.com/repos/" + GH_USER + "/" + r.name + "/releases/latest");
+            if (rr.ok) {
+              const rel = await rr.json();
+              relHtml = '<a class="rel" href="' + rel.html_url + '" target="_blank">Download ' + rel.tag_name + '</a>';
+            }
+          } catch (e) {}
+          const card = document.createElement("div");
+          card.className = "card";
+          const langPill = r.language ? '<span class="pill">' + r.language + '</span>' : "";
+          card.innerHTML =
+            '<div>' +
+              '<h3>' + r.name + '</h3>' +
+              '<p>' + (r.description || "Open-source project repository.") + '</p>' +
+              '<div class="meta">' + langPill + '<span class="pill">&#9733; ' + r.stargazers_count + '</span></div>' +
+            '</div>' +
+            '<div class="card-links">' +
+              '<a href="' + r.html_url + '" target="_blank">Source Code</a>' +
+              relHtml +
+            '</div>';
+          grid.appendChild(card);
+          requestAnimationFrame(() => card.classList.add("show"));
+        }
+      } catch (e) {
+        status.textContent = "Could not load live repositories right now. Visit GitHub directly.";
+      }
+    }
+    loadRepos();
+  </script>
+</body>
+</html>
